@@ -53,3 +53,15 @@ python3 scripts/patches/opencli-reddit-search-fallback.py
 
 Agent Reach is read only on Reddit: no posting, voting or messaging, and it never
 tries to bypass captchas or bot checks.
+
+## Installing this fork
+
+`scripts/install-fork.sh` installs Agent Reach from this fork (default `main`), refreshes the
+skill in English, re-applies the OpenCLI patch above, links `agent-reach` into `/opt/homebrew/bin`
+or `/usr/local/bin` so non-interactive shells (and every Claude Code session) find it, and installs
+`claude-skills/agent-reach-local-setup` into `~/.claude/skills`. Re-run it after `agent-reach update`.
+
+```bash
+git clone https://github.com/DeepasriMPrasad/Agent-Reach ~/Downloads/Agent-Reach
+bash ~/Downloads/Agent-Reach/scripts/install-fork.sh
+```

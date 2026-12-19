@@ -12,7 +12,8 @@ import sys
 from pathlib import Path
 
 D = Path.home() / ".agent-reach/tools/npm-global/lib/node_modules/@jackwener/opencli/clis/reddit"
-ORIG = Path(__file__).parent / "orig"
+# Backups of the original files live beside Agent Reach, never in a source checkout.
+ORIG = Path.home() / ".agent-reach/patches/orig"
 MARK = "/* agent-reach-patch: reddit-search-html-fallback */"
 
 def edit(path, pairs):
@@ -23,7 +24,7 @@ def edit(path, pairs):
         if s.count(old) != 1:
             sys.exit(f"{path.name}: expected code not found; OpenCLI changed, patch not applied")
         s = s.replace(old, new)
-    ORIG.mkdir(exist_ok=True)
+    ORIG.mkdir(parents=True, exist_ok=True)
     if not (ORIG / path.name).exists():
         shutil.copy2(path, ORIG / path.name)
     path.write_text(MARK + "\n" + s)
