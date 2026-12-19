@@ -62,6 +62,7 @@ The first time a site is used, if the user's Chrome is connected to the OpenCLI 
 
 ## Platform notes
 
+- Reddit tries three routes in order: the official API (needs the user's own Reddit app keys), the browser (free), then Firecrawl's data providers (needs the user's Firecrawl key; each call is billed to their credits, so never loop or re-run to re-read). Keys are optional and entered by the user only: `agent-reach configure reddit-client-id`, `reddit-client-secret`, `firecrawl-key`. When Reddit reports "blocked by network security" and no Firecrawl key is saved, tell the user that key would cover it; never try to get around Reddit's captcha or bot checks.
 - Xiaohongshu read returns text descriptions only; never claim to understand the images or video.
 - When a Boss Zhipin search result has `salary_encoded=true`, never guess the salary digits; read the job link for the readable salary in the detail.
 - What each platform offers publicly and what Reach adds is in [Capability scope](references/capabilities.md): read it when the user asks "what can it get / is it complete" or you need to judge completeness.

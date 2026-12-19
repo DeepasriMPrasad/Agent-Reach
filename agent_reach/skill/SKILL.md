@@ -61,6 +61,7 @@ agent-reach read <链接>                   # 按链接自动选渠道
 
 ## 平台注意
 
+- Reddit 按顺序尝试三条路径：官方 API（需要用户自己的 Reddit 应用密钥）、浏览器（免费）、Firecrawl 数据源（需要用户的 Firecrawl Key，每次调用从用户额度扣费，不循环、不为重读而重跑）。密钥都是可选的，只能由用户本人输入：`agent-reach configure reddit-client-id`、`reddit-client-secret`、`firecrawl-key`。Reddit 返回 "blocked by network security" 且没有 Firecrawl Key 时，告诉用户配置该 Key 可以解决；不要尝试绕过 Reddit 的验证码或反爬检查。
 - 小红书 read 只返回文字描述，不要声称看懂了图片或视频。
 - Boss 直聘搜索结果 `salary_encoded=true` 时绝不猜薪资数字；read 职位链接拿详情里的可读薪资。
 - 各平台公开能做什么、Reach 补什么，见 [能力边界](references/capabilities.md)：用户问"能查什么/查得全吗"或要判断结果完整度时读它。
