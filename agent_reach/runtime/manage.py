@@ -1013,6 +1013,8 @@ def uninstall(dry_run: bool = False) -> dict:
 
 CONFIG_KEYS = {"groq-key": "groq_api_key", "openai-key": "openai_api_key", "proxy": "proxy", "github-token": "github_token",
                "browser-port": "browser_port",
+               "reddit-client-id": "reddit_client_id", "reddit-client-secret": "reddit_client_secret",
+               "firecrawl-key": "firecrawl_api_key",
 }
 
 
